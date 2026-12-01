@@ -7,7 +7,7 @@
 <meta name="description" content="Junior Network Engineer with Cisco CCNA training. VLANs, OSPF, NAT, ACLs and secure multi-branch network design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b1a;--bg2:#0d1328;--text:#e8ecff;--mute:#9aa4cc;--c1:#22d3ee;--c2:#8b5cf6;--c3:#f472b6;--c4:#fbbf24;--c5:#34d399;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
 :root[data-theme=light]{--bg:#f4f6ff;--bg2:#e8ecff;--text:#12172e;--mute:#4b5578;--glass:rgba(255,255,255,.75);--line:rgba(18,23,46,.12)}
@@ -32,7 +32,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .links{display:flex;gap:26px;align-items:center;font-size:.92rem}
 .links a:not(.btn){color:var(--mute);transition:color .2s}
 .links a:not(.btn):hover{color:var(--c1)}
-#theme{background:var(--glass);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+#theme,#lang{background:var(--glass);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+#lang{width:auto;padding:0 14px;font:700 .85rem Cairo,Sora,sans-serif}
 .btn{display:inline-block;padding:13px 26px;border-radius:12px;font:600 .95rem Sora;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
 .btn.primary{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;box-shadow:0 8px 28px rgba(139,92,246,.4)}
 .btn.ghost{background:var(--glass);border:1px solid var(--line);color:var(--text)}
@@ -115,6 +116,10 @@ footer{text-align:center;padding:34px 24px;color:var(--mute);border-top:1px soli
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .reveal.on{opacity:1;transform:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .btn,html[lang=ar] .stat b,html[lang=ar] .role,html[lang=ar] input,html[lang=ar] textarea,html[lang=ar] .logo{font-family:Cairo,Inter,sans-serif}
+html[lang=ar] body{line-height:1.9}
+.term,.topo,.logo{direction:ltr}
+.topo,.term{text-align:left}
 @media(max-width:860px){.hero .wrap,.about,.proj,.contact{grid-template-columns:1fr}.links a:not(.btn){display:none}.right{order:-1}.photo{width:200px;height:200px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -127,6 +132,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:
   <a href="#home" class="logo">Esmail.net</a>
   <div class="links">
     <a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <button id="lang" aria-label="Switch language">ع</button>
     <button id="theme" aria-label="Toggle theme">☾</button>
     <a href="assets/cv.pdf" download class="btn primary small">Download CV</a>
   </div>
@@ -275,7 +281,7 @@ function draw(){cx.clearRect(0,0,W,H);const light=document.documentElement.datas
 draw();
 
 /* Typing role */
-const roles=['Junior Network Engineer','CCNA-trained','Cisco IOS configurator','Network support'];let ri=0,ci=0,del=false;const el=document.getElementById('typed');
+let roles=['Junior Network Engineer','CCNA-trained','Cisco IOS configurator','Network support'];let ri=0,ci=0,del=false;const el=document.getElementById('typed');
 (function type(){const w=roles[ri];el.textContent=w.slice(0,ci);if(!del&&ci++===w.length){del=true;return setTimeout(type,1500)}if(del&&--ci<0){del=false;ci=0;ri=(ri+1)%roles.length}setTimeout(type,del?35:75)})();
 
 /* Fake IOS terminal */
@@ -302,6 +308,78 @@ tb.onclick=()=>{const l=root.dataset.theme!=='light';root.dataset.theme=l?'light
 /* Contact form opens the visitor's mail app */
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  location.href=`mailto:esmailorapy9@gmail.com?subject=${encodeURIComponent('Portfolio message from '+f.n.value)}&body=${encodeURIComponent(f.m.value+'\n\n'+f.n.value+' ('+f.e.value+')')}`});
+
+/* ===== Language: English / Arabic ===== */
+const AR={
+"About":"نبذة","Skills":"المهارات","Project":"المشروع","Journey":"المسيرة","Contact":"تواصل","Download CV":"تحميل السيرة الذاتية",
+"Open to Junior Network Engineer and Network Support roles":"متاح لوظائف مهندس شبكات مبتدئ ودعم الشبكات",
+"Hi, I'm":"أهلاً، أنا",
+"CCNA-trained networking professional who builds and secures enterprise networks: VLANs, OSPF, NAT, ACLs and SSH, from subnetting plan to verified connectivity.":"متخصص شبكات حاصل على تدريب CCNA، أبني وأؤمّن شبكات المؤسسات: VLANs وOSPF وNAT وACLs وSSH، من خطة الـ Subnetting حتى التحقق من الاتصال.",
+"View my project":"شاهد مشروعي","Hire me":"وظّفني",
+"About me":"نبذة عني",
+"Entry-level networking professional with a Bachelor of Commerce in Management Information Systems and hands-on Cisco practice.":"متخصص شبكات مبتدئ حاصل على بكالوريوس تجارة في نظم المعلومات الإدارية مع خبرة عملية في أجهزة Cisco.",
+"I completed a 78-hour Cisco CCNA program and put it to work by designing a simulated multi-branch enterprise network end to end. I configure routers and switches in Cisco IOS, plan addressing with VLSM, and check every link with ping and traceroute.":"أنهيت برنامج Cisco CCNA بمدة 78 ساعة وطبقته بتصميم شبكة مؤسسية متعددة الفروع بشكل كامل على المحاكاة. أضبط الراوترات والسويتشات عبر Cisco IOS، وأخطط العناوين باستخدام VLSM، وأتحقق من كل وصلة بأوامر ping وtraceroute.",
+"I'm looking for a Junior Network Engineer or Network Support role where I can apply these skills and keep growing in a professional IT environment.":"أبحث عن وظيفة مهندس شبكات مبتدئ أو دعم شبكات أطبق فيها هذه المهارات وأواصل التطور في بيئة IT احترافية.",
+"CCNA training hours":"ساعة تدريب CCNA","Departments networked":"أقسام تم ربطها","Sites linked with OSPF":"موقعان مرتبطان بـ OSPF",
+"Quick facts":"معلومات سريعة","Location":"الموقع","Languages":"اللغات","Degree":"المؤهل","Military service":"الخدمة العسكرية",
+"New Cairo, Egypt":"القاهرة الجديدة، مصر","Arabic (native), English (good)":"العربية (لغة أم)، الإنجليزية (جيد)","B.Com, MIS (2024)":"بكالوريوس تجارة، نظم معلومات إدارية (2024)","Completed":"تم أداؤها",
+"The tools and protocols I use day to day.":"الأدوات والبروتوكولات التي أستخدمها يومياً.",
+"Network tools and devices":"أدوات وأجهزة الشبكات","IT and troubleshooting":"الدعم الفني وحل المشكلات","Microsoft Office":"مايكروسوفت أوفيس","Soft skills":"المهارات الشخصية","Proficiency":"مستوى الإتقان",
+"Networking":"الشبكات","Static routing":"التوجيه الثابت","Port security":"أمان المنافذ","Subnetting":"تقسيم الشبكات",
+"Router and switch configuration":"ضبط الراوتر والسويتش","Wireless router setup":"إعداد الراوتر اللاسلكي",
+"Network troubleshooting":"حل مشكلات الشبكات","Hardware and software support":"دعم الأجهزة والبرامج","Connectivity issues":"مشكلات الاتصال",
+"Communication":"التواصل","Teamwork":"العمل الجماعي","Time management":"إدارة الوقت","Problem solving":"حل المشكلات",
+"Routing and switching":"التوجيه والتبديل","Network security basics":"أساسيات أمان الشبكات","Troubleshooting":"استكشاف الأخطاء",
+"Featured project":"المشروع المميز",
+"Secure Multi-Branch Enterprise Network. Cisco Packet Tracer, 01/2026 – 03/2026.":"شبكة مؤسسية آمنة متعددة الفروع. Cisco Packet Tracer، 01/2026 – 03/2026.",
+"Internet (NAT)":"الإنترنت (NAT)","HQ router":"راوتر المقر","Branch router":"راوتر الفرع",
+"Two sites, four departments, fully secured":"موقعان وأربعة أقسام وتأمين كامل",
+"Designed an HQ and branch network with 4 departments":"صممت شبكة للمقر الرئيسي وفرع بأربعة أقسام",
+"VLANs, trunking and router-on-a-stick inter-VLAN routing":"VLANs وTrunking وتوجيه بين الـ VLANs بطريقة router-on-a-stick",
+"DHCP for automatic IP assignment":"DHCP لتوزيع عناوين IP تلقائياً",
+"OSPF between branch routers, NAT for internet access":"OSPF بين راوترات الفروع وNAT للوصول للإنترنت",
+"ACLs, port security and SSH remote management":"ACLs وأمان المنافذ وإدارة عن بُعد عبر SSH",
+"VLSM addressing plan, tested with ping and traceroute":"خطة عناوين VLSM مع اختبار بـ ping وtraceroute",
+"Training and education":"التدريب والتعليم","Where I learned the fundamentals.":"حيث تعلمت الأساسيات.",
+"07/2026 – 10/2026 · Egypt":"07/2026 – 10/2026 · مصر",
+"CCNA Trainee, IT Share":"متدرب CCNA، IT Share","78-hour Cisco CCNA program":"برنامج Cisco CCNA بمدة 78 ساعة",
+"Covered network fundamentals, IP addressing and subnetting, VLANs and routing.":"غطّى أساسيات الشبكات وعنونة IP وتقسيم الشبكات وVLANs والتوجيه.",
+"Practiced router and switch configuration with Cisco IOS and Packet Tracer.":"تدربت على ضبط الراوترات والسويتشات باستخدام Cisco IOS وPacket Tracer.",
+"Studied DHCP, NAT, ACLs and port security.":"درست DHCP وNAT وACLs وأمان المنافذ.",
+"10/2020 – 05/2024 · Mansoura, Egypt":"10/2020 – 05/2024 · المنصورة، مصر",
+"B.Com, Management Information Systems":"بكالوريوس تجارة، نظم المعلومات الإدارية",
+"Misr Higher Institute for Commerce and Computers":"المعهد العالي المصري للتجارة والحاسبات",
+"Overall grade: Good (65%). Final year: Good (74.6%). Graduation project: Very Good.":"التقدير العام: جيد (65%). السنة النهائية: جيد (74.6%). مشروع التخرج: جيد جداً.",
+"Coursework: Information Systems, Databases, Networks, MIS.":"المقررات: نظم المعلومات، قواعد البيانات، الشبكات، نظم المعلومات الإدارية.",
+"Courses":"الكورسات",
+"ICDL: Windows, Word, Excel, PowerPoint, Internet":"ICDL: ويندوز، وورد، إكسل، باوربوينت، الإنترنت",
+"Financial Accounting fundamentals":"أساسيات المحاسبة المالية",
+"Let's connect":"لنتواصل",
+"Have a network support or junior engineer role open? Send me a message.":"لديك وظيفة دعم شبكات أو مهندس مبتدئ؟ أرسل لي رسالة.",
+"Email":"البريد الإلكتروني","Phone":"الهاتف",
+"Your name":"اسمك","Your email":"بريدك الإلكتروني","Your message":"رسالتك","Send message":"إرسال الرسالة",
+"© 2026 Esmail Hamdy Oraby · Junior Network Engineer":"© 2026 إسماعيل حمدي عرابي · مهندس شبكات مبتدئ"
+};
+const ROLES={en:['Junior Network Engineer','CCNA-trained','Cisco IOS configurator','Network support'],ar:['مهندس شبكات مبتدئ','حاصل على تدريب CCNA','ضبط أجهزة Cisco IOS','دعم الشبكات']};
+const TITLE={en:'Esmail Hamdy Oraby | Junior Network Engineer',ar:'إسماعيل حمدي عرابي | مهندس شبكات مبتدئ'};
+const NAME_AR='إسماعيل حمدي عرابي';
+function setLang(l){
+ const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=TITLE[l];
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('#term,#typed,script,style,#lang,#theme'))continue;
+  const tr=n.nodeValue.trim();if(!tr&&n.__o===undefined)continue;
+  if(l==='ar'){if(AR[tr]){if(n.__o===undefined)n.__o=n.nodeValue;n.nodeValue=n.__o.replace(n.__o.trim(),AR[tr])}
+   else if(tr==='Esmail Hamdy Oraby'){if(n.__o===undefined)n.__o=n.nodeValue;n.nodeValue=NAME_AR}}
+  else if(n.__o!==undefined){n.nodeValue=n.__o;delete n.__o}}
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{
+  const v=e.getAttribute(a);if(v===null)return;const k='o'+a;
+  if(l==='ar'){if(AR[v]){e.dataset[k]=v;e.setAttribute(a,AR[v])}}else if(e.dataset[k]){e.setAttribute(a,e.dataset[k]);delete e.dataset[k]}}));
+ roles=ROLES[l];ri=0;ci=0;del=false;
+ document.getElementById('lang').textContent=l==='ar'?'EN':'ع';
+ try{localStorage.lg=l}catch(e){}
+}
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='ar'?'en':'ar');
+try{if(localStorage.lg==='ar')setLang('ar')}catch(e){}
 </script>
 </body>
 </html>
