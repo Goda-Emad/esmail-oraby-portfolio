@@ -1,135 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esmail Hamdy Oraby | Junior Network Engineer</title>
-<meta name="description" content="Portfolio of Esmail Hamdy Oraby, Junior Network Engineer with CCNA training and a Management Information Systems degree. Based in New Cairo, Egypt.">
-<meta name="author" content="Esmail Hamdy Oraby">
-<meta name="theme-color" content="#0b5cad">
-<link rel="canonical" href="https://goda-emad.github.io/esmail-oraby-portfolio/">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Esmail Hamdy Oraby | Junior Network Engineer">
-<meta property="og:description" content="CCNA-trained junior network engineer. Cisco IOS, VLANs, OSPF, NAT, ACLs.">
-<meta property="og:url" content="https://goda-emad.github.io/esmail-oraby-portfolio/">
-<meta property="og:image" content="https://goda-emad.github.io/esmail-oraby-portfolio/assets/photo.jpg">
-<meta name="twitter:card" content="summary">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b5cad'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EEO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Junior Network Engineer with Cisco CCNA training. VLANs, OSPF, NAT, ACLs and secure multi-branch network design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Esmail Hamdy Oraby",
-  "jobTitle": "Junior Network Engineer",
-  "email": "mailto:esmailorapy9@gmail.com",
-  "url": "https://goda-emad.github.io/esmail-oraby-portfolio/",
-  "address": { "@type": "PostalAddress", "addressLocality": "New Cairo", "addressCountry": "EG" },
-  "alumniOf": "Misr Higher Institute for Commerce and Computers",
-  "sameAs": ["https://www.linkedin.com/in/esmail-hamdy-658a13435/"]
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1a;--bg2:#0d1328;--text:#e8ecff;--mute:#9aa4cc;--c1:#22d3ee;--c2:#8b5cf6;--c3:#f472b6;--c4:#fbbf24;--c5:#34d399;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
+:root[data-theme=light]{--bg:#f4f6ff;--bg2:#e8ecff;--text:#12172e;--mute:#4b5578;--glass:rgba(255,255,255,.75);--line:rgba(18,23,46,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .4s}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(110px);opacity:.35;animation:float 18s ease-in-out infinite alternate}
+.b1{width:480px;height:480px;background:var(--c2);top:-120px;left:-120px}
+.b2{width:420px;height:420px;background:var(--c1);bottom:-100px;right:-100px;animation-delay:-6s}
+@keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+section{padding:90px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:12px}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin-top:12px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.lead{color:var(--mute);max-width:640px;margin-bottom:40px}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:800 1.15rem Sora;background:linear-gradient(90deg,var(--c1),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;align-items:center;font-size:.92rem}
+.links a:not(.btn){color:var(--mute);transition:color .2s}
+.links a:not(.btn):hover{color:var(--c1)}
+#theme{background:var(--glass);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font:600 .95rem Sora;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;box-shadow:0 8px 28px rgba(139,92,246,.4)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line);color:var(--text)}
+.btn:hover{transform:translateY(-3px)}
+.btn.small{padding:9px 18px}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:.85rem;color:var(--mute);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c5);box-shadow:0 0 0 0 var(--c5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin-bottom:14px}
+h1 span{background:linear-gradient(100deg,var(--c1),var(--c2) 50%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 1.2rem 'JetBrains Mono',monospace;color:var(--c1);min-height:2em}
+.cursor{display:inline-block;width:9px;height:1.1em;background:var(--c1);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sum{color:var(--mute);margin:18px 0 30px;max-width:540px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.right{display:flex;flex-direction:column;gap:22px;align-items:center}
+.photo{position:relative;width:250px;height:250px;border-radius:50%;padding:5px;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c1));animation:spin 8s linear infinite}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+.photo .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font:800 4rem Sora;color:var(--c1)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.term{width:100%;max-width:400px;border-radius:14px;overflow:hidden;background:#05080f;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);font:400 .8rem/1.6 'JetBrains Mono',monospace;color:#c8f7ff}
+.term .bar{display:flex;gap:6px;padding:10px 12px;background:#0f1630}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{padding:14px;white-space:pre-wrap;min-height:170px}
+.term .ok{color:#34d399}.term .y{color:#fbbf24}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{position:relative;padding:28px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);overflow:hidden;transition:transform .15s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--a)}
+.card::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:var(--a);opacity:.12;filter:blur(40px);top:-60px;right:-60px}
+.card:hover{border-color:var(--ac)}
+.card h3{font-size:1.1rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--a);font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 12px;border-radius:99px;font-size:.82rem;border:1px solid var(--line);background:var(--glass)}
+.k1{--a:linear-gradient(120deg,#22d3ee,#3b82f6);--ac:#22d3ee}
+.k2{--a:linear-gradient(120deg,#8b5cf6,#d946ef);--ac:#8b5cf6}
+.k3{--a:linear-gradient(120deg,#f472b6,#fb7185);--ac:#f472b6}
+.k4{--a:linear-gradient(120deg,#fbbf24,#fb923c);--ac:#fbbf24}
+.k5{--a:linear-gradient(120deg,#34d399,#22d3ee);--ac:#34d399}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:40px}
+.stat{padding:22px;text-align:center}
+.stat b{display:block;font:800 2.3rem Sora;background:var(--a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:.88rem}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
+.about p{color:var(--mute);margin-bottom:14px}
+.info li{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.info li span{color:var(--mute)}
+.bars{display:grid;gap:14px;margin-top:24px}
+.bar-h{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px}
+.bar-t{height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar-t i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.timeline{position:relative;padding-inline-start:34px}
+.timeline::before{content:"";position:absolute;inset-inline-start:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c1),var(--c2),var(--c3))}
+.item{position:relative;margin-bottom:26px}
+.item::before{content:"";position:absolute;inset-inline-start:-34px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ac,var(--c1));box-shadow:0 0 18px var(--ac,var(--c1))}
+.item .date{font:500 .8rem 'JetBrains Mono',monospace;color:var(--ac,var(--c1))}
+.item h3{margin:4px 0 2px;font-size:1.15rem}
+.item .sub{color:var(--mute);font-size:.9rem;margin-bottom:12px}
+.item ul{padding-inline-start:18px;color:var(--mute);font-size:.93rem}
+.item li{margin-bottom:6px}
+.proj{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}
+.topo{border-radius:14px;background:#05080f;border:1px solid var(--line);padding:10px}
+.topo svg{width:100%;height:auto;display:block}
+.topo .ln{stroke:#3b4a7a;stroke-width:2;stroke-dasharray:6 5;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.topo text{fill:#c8d2ff;font:500 10px 'JetBrains Mono',monospace;text-anchor:middle}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.crow{display:flex;gap:14px;align-items:center;padding:14px 0}
+.crow .ico{flex:none}
+.crow small{color:var(--mute);display:block;line-height:1.3}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--c1);border-color:transparent}
+textarea{min-height:130px;resize:vertical}
+footer{text-align:center;padding:34px 24px;color:var(--mute);border-top:1px solid var(--line);font-size:.88rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.on{opacity:1;transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+@media(max-width:860px){.hero .wrap,.about,.proj,.contact{grid-template-columns:1fr}.links a:not(.btn){display:none}.right{order:-1}.photo{width:200px;height:200px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div>
 
-<header class="site-header">
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="#top">Esmail Oraby</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#project">Project</a></li>
-      <li><a href="#background">Background</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+<nav><div class="wrap">
+  <a href="#home" class="logo">Esmail.net</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <button id="theme" aria-label="Toggle theme">☾</button>
+    <a href="assets/cv.pdf" download class="btn primary small">Download CV</a>
+  </div>
+</div></nav>
 
-<main id="main">
+<header class="hero" id="home"><div class="wrap">
+  <div>
+    <div class="tag"><span class="dot"></span>Open to Junior Network Engineer and Network Support roles</div>
+    <h1>Hi, I'm <span>Esmail Hamdy Oraby</span></h1>
+    <div class="role"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="sum">CCNA-trained networking professional who builds and secures enterprise networks: VLANs, OSPF, NAT, ACLs and SSH, from subnetting plan to verified connectivity.</p>
+    <div class="cta">
+      <a href="assets/cv.pdf" download class="btn primary">Download CV</a>
+      <a href="#project" class="btn ghost">View my project</a>
+      <a href="#contact" class="btn ghost">Hire me</a>
+    </div>
+  </div>
+  <div class="right">
+    <div class="photo"><div class="in"><span id="ini">EH</span><img src="assets/photo.jpg" alt="Esmail Hamdy Oraby" onload="ini.style.display='none'" onerror="this.remove()"></div></div>
+    <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
+  </div>
+</div></header>
 
-  <section class="hero" id="top" aria-labelledby="name">
-    <img class="photo" src="assets/photo.jpg" alt="Portrait of Esmail Hamdy Oraby" width="132" height="132" decoding="async">
+<section id="about"><div class="wrap reveal">
+  <h2>About me</h2>
+  <p class="lead">Entry-level networking professional with a Bachelor of Commerce in Management Information Systems and hands-on Cisco practice.</p>
+  <div class="about">
     <div>
-      <h1 id="name">Esmail Hamdy Oraby</h1>
-      <p class="role">Junior Network Engineer</p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Open to work in New Cairo, Egypt</p>
-      <p class="actions">
-        <a class="btn primary" href="assets/cv.pdf" download>Download CV</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </p>
+      <p>I completed a 78-hour Cisco CCNA program and put it to work by designing a simulated multi-branch enterprise network end to end. I configure routers and switches in Cisco IOS, plan addressing with VLSM, and check every link with ping and traceroute.</p>
+      <p>I'm looking for a Junior Network Engineer or Network Support role where I can apply these skills and keep growing in a professional IT environment.</p>
+      <div class="stats">
+        <div class="card k1 stat"><b data-n="78">0</b><span>CCNA training hours</span></div>
+        <div class="card k2 stat"><b data-n="4">0</b><span>Departments networked</span></div>
+        <div class="card k3 stat"><b data-n="2">0</b><span>Sites linked with OSPF</span></div>
+      </div>
     </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <p>I hold a Bachelor of Commerce in Management Information Systems (2024) and completed 78 hours of Cisco CCNA training. I configure routers and switches in Cisco Packet Tracer, and I’m looking for a junior network or network support role where I can learn on real networks.</p>
-  </section>
-
-  <section id="skills" aria-labelledby="skills-h">
-    <h2 id="skills-h">Skills</h2>
-    <dl class="skills">
-      <dt>Networking</dt>
-      <dd>TCP/IP and OSI model, IPv4/IPv6 addressing, subnetting, VLANs, inter-VLAN routing, static routing, OSPF, DHCP, NAT, ACLs, port security</dd>
-      <dt>Tools and devices</dt>
-      <dd>Cisco IOS, Cisco Packet Tracer, router and switch configuration, wireless router setup</dd>
-      <dt>IT support</dt>
-      <dd>Windows, basic network troubleshooting, hardware and software support</dd>
-      <dt>Office</dt>
-      <dd>Word, Excel, PowerPoint</dd>
-      <dt>Languages</dt>
-      <dd>Arabic (native), English (good)</dd>
-    </dl>
-  </section>
-
-  <section id="project" aria-labelledby="project-h">
-    <h2 id="project-h">Project</h2>
-    <article class="project">
-      <h3>Secure multi-branch enterprise network</h3>
-      <p class="meta">Cisco Packet Tracer | network design and simulation</p>
-      <ul>
-        <li>Designed and simulated a two-branch network (HQ and branch) with 4 departments.</li>
-        <li>Configured VLANs, trunking and inter-VLAN routing (router-on-a-stick), with DHCP.</li>
-        <li>Implemented OSPF between the branch routers and NAT for internet access.</li>
-        <li>Secured the network with ACLs, port security and SSH.</li>
-        <li>Planned addressing with VLSM and verified connectivity with ping and traceroute.</li>
+    <div class="card k2">
+      <h3><span class="ico">📍</span>Quick facts</h3>
+      <ul class="info">
+        <li><span>Location</span>New Cairo, Egypt</li>
+        <li><span>Languages</span>Arabic (native), English (good)</li>
+        <li><span>Degree</span>B.Com, MIS (2024)</li>
+        <li><span>Military service</span>Completed</li>
       </ul>
-      <p><a class="link" href="https://github.com/Goda-Emad/secure-multi-branch-network" rel="noopener">See the Packet Tracer file and screenshots on GitHub</a></p>
-    </article>
-  </section>
-
-  <section id="background" aria-labelledby="bg-h">
-    <h2 id="bg-h">Training and education</h2>
-    <div class="row">
-      <h3>CCNA training</h3>
-      <p class="meta">IT Share | 78 hours</p>
     </div>
-    <div class="row">
-      <h3>Bachelor of Commerce, Management Information Systems</h3>
-      <p class="meta">Misr Higher Institute for Commerce and Computers, Mansoura | 2024</p>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap reveal">
+  <h2>Skills</h2>
+  <p class="lead">The tools and protocols I use day to day.</p>
+  <div class="grid g3">
+    <div class="card k1"><h3><span class="ico">🌐</span>Networking</h3><div class="chips"><span class="chip">TCP/IP and OSI</span><span class="chip">IPv4/IPv6</span><span class="chip">Subnetting</span><span class="chip">VLANs</span><span class="chip">Inter-VLAN routing</span><span class="chip">Static routing</span><span class="chip">OSPF</span><span class="chip">DHCP</span><span class="chip">NAT</span><span class="chip">ACLs</span><span class="chip">Port security</span></div></div>
+    <div class="card k2"><h3><span class="ico">🛠️</span>Network tools and devices</h3><div class="chips"><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">Router and switch configuration</span><span class="chip">Wireless router setup</span></div></div>
+    <div class="card k3"><h3><span class="ico">🔧</span>IT and troubleshooting</h3><div class="chips"><span class="chip">Windows OS</span><span class="chip">Network troubleshooting</span><span class="chip">Hardware and software support</span><span class="chip">Connectivity issues</span></div></div>
+    <div class="card k4"><h3><span class="ico">📊</span>Microsoft Office</h3><div class="chips"><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">PowerPoint</span></div></div>
+    <div class="card k5"><h3><span class="ico">🤝</span>Soft skills</h3><div class="chips"><span class="chip">Communication</span><span class="chip">Teamwork</span><span class="chip">Time management</span><span class="chip">Problem solving</span></div></div>
+    <div class="card k1"><h3><span class="ico">📈</span>Proficiency</h3>
+      <div class="bars">
+        <div><div class="bar-h"><span>Routing and switching</span><span>85%</span></div><div class="bar-t"><i data-w="85"></i></div></div>
+        <div><div class="bar-h"><span>Network security basics</span><span>75%</span></div><div class="bar-t"><i data-w="75"></i></div></div>
+        <div><div class="bar-h"><span>Troubleshooting</span><span>80%</span></div><div class="bar-t"><i data-w="80"></i></div></div>
+      </div>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <section id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Contact</h2>
-    <ul class="contact">
-      <li><a class="link" href="mailto:esmailorapy9@gmail.com">esmailorapy9@gmail.com</a></li>
-      <li><a class="link" href="https://www.linkedin.com/in/esmail-hamdy-658a13435/" rel="noopener">LinkedIn</a></li>
-      <li><a class="link" href="https://github.com/Goda-Emad" rel="noopener">GitHub</a></li>
-    </ul>
-  </section>
+<section id="project"><div class="wrap reveal">
+  <h2>Featured project</h2>
+  <p class="lead">Secure Multi-Branch Enterprise Network. Cisco Packet Tracer, 01/2026 – 03/2026.</p>
+  <div class="proj">
+    <div class="topo">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Network topology: HQ and branch routers linked, each with a switch and departments, connected to the internet">
+        <line class="ln" x1="200" y1="30" x2="110" y2="100"/><line class="ln" x1="200" y1="30" x2="290" y2="100"/><line class="ln" x1="110" y1="100" x2="290" y2="100" style="stroke:#8b5cf6"/>
+        <line class="ln" x1="110" y1="100" x2="70" y2="190"/><line class="ln" x1="110" y1="100" x2="150" y2="190"/><line class="ln" x1="290" y1="100" x2="250" y2="190"/><line class="ln" x1="290" y1="100" x2="330" y2="190"/>
+        <circle cx="200" cy="30" r="20" fill="#34d399"/><text x="200" y="68" >Internet (NAT)</text>
+        <circle cx="110" cy="100" r="22" fill="#22d3ee"/><text x="110" y="76">HQ router</text>
+        <circle cx="290" cy="100" r="22" fill="#f472b6"/><text x="290" y="76">Branch router</text>
+        <text x="200" y="94" fill="#8b5cf6">OSPF</text>
+        <rect x="52" y="178" width="36" height="24" rx="6" fill="#fbbf24"/><rect x="132" y="178" width="36" height="24" rx="6" fill="#fbbf24"/><rect x="232" y="178" width="36" height="24" rx="6" fill="#fbbf24"/><rect x="312" y="178" width="36" height="24" rx="6" fill="#fbbf24"/>
+        <text x="70" y="222">VLAN 10</text><text x="150" y="222">VLAN 20</text><text x="250" y="222">VLAN 30</text><text x="330" y="222">VLAN 40</text>
+      </svg>
+    </div>
+    <div class="card k1">
+      <h3><span class="ico">🛡️</span>Two sites, four departments, fully secured</h3>
+      <ul class="info" style="margin-bottom:16px">
+        <li>Designed an HQ and branch network with 4 departments</li>
+        <li>VLANs, trunking and router-on-a-stick inter-VLAN routing</li>
+        <li>DHCP for automatic IP assignment</li>
+        <li>OSPF between branch routers, NAT for internet access</li>
+        <li>ACLs, port security and SSH remote management</li>
+        <li>VLSM addressing plan, tested with ping and traceroute</li>
+      </ul>
+      <div class="chips"><span class="chip">VLAN</span><span class="chip">OSPF</span><span class="chip">NAT</span><span class="chip">ACL</span><span class="chip">SSH</span><span class="chip">VLSM</span></div>
+    </div>
+  </div>
+</div></section>
 
-</main>
+<section id="journey"><div class="wrap reveal">
+  <h2>Training and education</h2>
+  <p class="lead">Where I learned the fundamentals.</p>
+  <div class="timeline">
+    <div class="item k1"><div class="card k1"><div class="date">07/2026 – 10/2026 · Egypt</div><h3>CCNA Trainee, IT Share</h3><div class="sub">78-hour Cisco CCNA program</div>
+      <ul><li>Covered network fundamentals, IP addressing and subnetting, VLANs and routing.</li><li>Practiced router and switch configuration with Cisco IOS and Packet Tracer.</li><li>Studied DHCP, NAT, ACLs and port security.</li></ul></div></div>
+    <div class="item k2"><div class="card k2"><div class="date">10/2020 – 05/2024 · Mansoura, Egypt</div><h3>B.Com, Management Information Systems</h3><div class="sub">Misr Higher Institute for Commerce and Computers</div>
+      <ul><li>Overall grade: Good (65%). Final year: Good (74.6%). Graduation project: Very Good.</li><li>Coursework: Information Systems, Databases, Networks, MIS.</li></ul></div></div>
+    <div class="item k4"><div class="card k4"><h3>Courses</h3><div class="chips" style="margin-top:12px"><span class="chip">ICDL: Windows, Word, Excel, PowerPoint, Internet</span><span class="chip">Financial Accounting fundamentals</span></div></div></div>
+  </div>
+</div></section>
 
-<footer class="site-footer">
-  <p>© 2026 Esmail Hamdy Oraby</p>
-</footer>
+<section id="contact"><div class="wrap reveal">
+  <h2>Let's connect</h2>
+  <p class="lead">Have a network support or junior engineer role open? Send me a message.</p>
+  <div class="contact">
+    <div class="card k3">
+      <div class="crow"><span class="ico">✉️</span><div><small>Email</small><a href="mailto:esmailorapy9@gmail.com">esmailorapy9@gmail.com</a></div></div>
+      <div class="crow"><span class="ico">📞</span><div><small>Phone</small><a href="tel:+201016870684" dir="ltr">+20 101 687 0684</a></div></div>
+      <div class="crow"><span class="ico">💼</span><div><small>LinkedIn</small><a href="https://linkedin.com/in/esmail-hamdy-658a13435" target="_blank" rel="noopener">esmail-hamdy-658a13435</a></div></div>
+      <div class="crow"><span class="ico">📍</span><div><small>Location</small>New Cairo, Egypt</div></div>
+    </div>
+    <form class="card k5" id="form">
+      <input name="n" placeholder="Your name" required aria-label="Your name">
+      <input name="e" type="email" placeholder="Your email" required aria-label="Your email">
+      <textarea name="m" placeholder="Your message" required aria-label="Your message"></textarea>
+      <button class="btn primary" type="submit">Send message</button>
+    </form>
+  </div>
+</div></section>
+
+<footer>© 2026 Esmail Hamdy Oraby · Junior Network Engineer</footer>
+
+<script>
+/* Animated network background: nodes link up and packets travel the links */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,nodes=[],mouse={x:-999,y:-999};
+const cols=['#22d3ee','#8b5cf6','#f472b6','#fbbf24','#34d399'];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(90,Math.floor(W*H/17000));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:cols[Math.random()*5|0],p:Math.random()}))}
+addEventListener('resize',size);addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});size();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){cx.clearRect(0,0,W,H);const light=document.documentElement.dataset.theme==='light';
+ for(const a of nodes){if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+  const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);if(dm<150){a.x+=(a.x-mouse.x)*.01;a.y+=(a.y-mouse.y)*.01}
+  for(const b of nodes){if(a>=b)continue;const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx.strokeStyle=(light?'rgba(80,90,160,':'rgba(140,160,255,')+(.22*(1-d/140))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+    if(d<100){a.p=(a.p+.004)%1;const t=a.p;cx.fillStyle=a.c;cx.beginPath();cx.arc(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,1.8,0,7);cx.fill()}}}
+  cx.fillStyle=a.c;cx.globalAlpha=.85;cx.beginPath();cx.arc(a.x,a.y,2.4,0,7);cx.fill();cx.globalAlpha=1}
+ requestAnimationFrame(draw)}
+draw();
+
+/* Typing role */
+const roles=['Junior Network Engineer','CCNA-trained','Cisco IOS configurator','Network support'];let ri=0,ci=0,del=false;const el=document.getElementById('typed');
+(function type(){const w=roles[ri];el.textContent=w.slice(0,ci);if(!del&&ci++===w.length){del=true;return setTimeout(type,1500)}if(del&&--ci<0){del=false;ci=0;ri=(ri+1)%roles.length}setTimeout(type,del?35:75)})();
+
+/* Fake IOS terminal */
+const lines=['<span class="y">R1#</span> show ip ospf neighbor','Neighbor ID   State    Interface','10.0.0.2       <span class="ok">FULL/DR</span>  Gi0/0','<span class="y">R1#</span> ping 192.168.20.10','<span class="ok">!!!!!</span> Success rate is 100 percent','<span class="y">R1#</span> show access-lists','Extended IP access list <span class="ok">SECURE-VLANS</span>'];
+const t=document.getElementById('term');let li=0;(function nx(){if(li>=lines.length){setTimeout(()=>{t.innerHTML='';li=0;nx()},3500);return}t.innerHTML+=lines[li++]+'\n';setTimeout(nx,900)})();
+
+/* Reveal, counters, bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
+ e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
+ e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n;let v=0;const s=setInterval(()=>{v+=Math.max(1,n/40|0);if(v>=n){v=n;clearInterval(s)}c.textContent=v},35)});
+ io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* 3D tilt on cards */
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+/* Theme toggle */
+const tb=document.getElementById('theme'),root=document.documentElement;
+try{if(localStorage.th==='light'){root.dataset.theme='light';tb.textContent='☀'}}catch(e){}
+tb.onclick=()=>{const l=root.dataset.theme!=='light';root.dataset.theme=l?'light':'dark';tb.textContent=l?'☀':'☾';try{localStorage.th=l?'light':'dark'}catch(e){}};
+
+/* Contact form opens the visitor's mail app */
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ location.href=`mailto:esmailorapy9@gmail.com?subject=${encodeURIComponent('Portfolio message from '+f.n.value)}&body=${encodeURIComponent(f.m.value+'\n\n'+f.n.value+' ('+f.e.value+')')}`});
+</script>
 </body>
 </html>
